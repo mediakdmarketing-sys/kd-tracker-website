@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WorkBuddy · Packages and pricing</title>
   <meta name="description" content="WorkBuddy packages in detail: Free, Starter, Business and Enterprise &amp; Agency. Per-user pricing in US dollars, a 14-day free trial and clear billing terms." />
-  <meta name="theme-color" content="#0b0b1a" />
+  <meta name="theme-color" content="#040d1a" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,9 +14,12 @@
   <link rel="stylesheet" href="css/pricing.css" />
 </head>
 <body>
-  <header class="top">
+
+  <header class="top" id="top-nav">
     <div class="w">
-      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="" width="32" height="32" /> WorkBuddy</a>
+      <a class="brand" href="index.html">
+        <img src="assets/icon-192.png" alt="" width="32" height="32" /> WorkBuddy
+      </a>
       <nav aria-label="Primary">
         <a href="index.html#features">Features</a>
         <a href="index.html#privacy">Privacy</a>
@@ -29,12 +32,18 @@
   </header>
 
   <main>
+
+    <!-- ===== Hero ===== -->
     <div class="hero">
       <div class="w">
         <span class="tag">Packages</span>
         <h1>Pick the package that <em>fits your team.</em></h1>
         <p class="sub">Pay per person in US dollars. Start free, try any paid package for 14 days, and change or cancel any time.</p>
-        <ul class="perks"><li>14-day free trial</li><li>No card needed to start</li><li>Cancel any time</li></ul>
+        <ul class="perks">
+          <li>14-day free trial</li>
+          <li>No card needed to start</li>
+          <li>Cancel any time</li>
+        </ul>
 
         <div class="toggle" role="group" aria-label="Billing period">
           <button type="button" class="on" data-billing="month" aria-pressed="true">Monthly</button>
@@ -42,7 +51,9 @@
         </div>
 
         <div class="plans" style="text-align:left">
+
           <article class="plan">
+            <div class="plan-gloss" aria-hidden="true"></div>
             <h3>Free</h3>
             <p class="for">To try it with a small team</p>
             <p class="pr"><b>$0</b><small>free forever</small></p>
@@ -57,10 +68,15 @@
             </ul>
             <a class="btn block" href="index.html#contact">Get started</a>
           </article>
+
           <article class="plan">
+            <div class="plan-gloss" aria-hidden="true"></div>
             <h3>Starter</h3>
             <p class="for">Time and leave, no monitoring</p>
-            <p class="pr"><b data-month="$3" data-year="$2.50">$3</b><small data-month="per user / month" data-year="per user / month, billed yearly">per user / month</small></p>
+            <p class="pr">
+              <b data-month="$3" data-year="$2.50">$3</b>
+              <small data-month="per user / month" data-year="per user / month, billed yearly">per user / month</small>
+            </p>
             <ul>
               <li>Up to 25 people</li>
               <li>Everything in Free</li>
@@ -72,11 +88,16 @@
             </ul>
             <a class="btn block" href="index.html#contact">Start free trial</a>
           </article>
+
           <article class="plan pop">
+            <div class="plan-gloss" aria-hidden="true"></div>
             <span class="flag">Most popular</span>
             <h3>Business</h3>
             <p class="for">The full picture for growing teams</p>
-            <p class="pr"><b data-month="$7" data-year="$5.83">$7</b><small data-month="per user / month" data-year="per user / month, billed yearly">per user / month</small></p>
+            <p class="pr">
+              <b data-month="$7" data-year="$5.83">$7</b>
+              <small data-month="per user / month" data-year="per user / month, billed yearly">per user / month</small>
+            </p>
             <ul>
               <li>Up to 200 people</li>
               <li>Everything in Starter</li>
@@ -89,7 +110,9 @@
             <a class="btn pri block" href="index.html#contact">Start free trial</a>
             <p class="min">Minimum 5 users</p>
           </article>
+
           <article class="plan">
+            <div class="plan-gloss" aria-hidden="true"></div>
             <h3>Enterprise &amp; Agency</h3>
             <p class="for">For big teams and for agencies</p>
             <p class="pr"><b>Custom</b><small>talk to us</small></p>
@@ -104,16 +127,30 @@
             </ul>
             <a class="btn block" href="index.html#contact">Contact us</a>
           </article>
+
         </div>
       </div>
     </div>
 
-    <section id="compare">
+    <!-- ===== Compare ===== -->
+    <section id="compare" class="section-alt">
       <div class="w">
-        <div class="head"><span class="tag">Compare</span><h2>Every detail, side by side</h2><p>See exactly what each package includes.</p></div>
-        <div class="table-box">
+        <div class="head reveal">
+          <span class="tag">Compare</span>
+          <h2>Every detail, side by side</h2>
+          <p>See exactly what each package includes.</p>
+        </div>
+        <div class="table-box reveal">
           <table>
-            <thead><tr><th></th><th>Free</th><th>Starter</th><th class="pop">Business</th><th>Enterprise &amp; Agency</th></tr></thead>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Free</th>
+                <th>Starter</th>
+                <th class="pop">Business</th>
+                <th>Enterprise &amp; Agency</th>
+              </tr>
+            </thead>
             <tbody>
               <tr class="grp"><th colspan="5">People and usage</th></tr>
               <tr><td>People</td><td>Up to 5</td><td>Up to 25</td><td>Up to 200</td><td>Unlimited</td></tr>
@@ -149,76 +186,166 @@
       </div>
     </section>
 
+    <!-- ===== Add-ons ===== -->
     <section id="addons">
       <div class="w">
-        <div class="head"><span class="tag">Add-ons</span><h2>Add only what you need</h2></div>
+        <div class="head reveal">
+          <span class="tag">Add-ons</span>
+          <h2>Add only what you need</h2>
+        </div>
         <div class="grid5">
-          <div class="box"><h3>Extra storage</h3><p>More room for captures and files.</p><span class="am">+$5 per 50 GB / month</span></div>
-          <div class="box"><h3>Longer retention</h3><p>Keep captures beyond 31 days.</p><span class="am">+$1 per user</span></div>
-          <div class="box"><h3>Custom domain &amp; white-label</h3><p>Your name, colour and sign-in address.</p><span class="am">$15 to $25 per company / month</span></div>
-          <div class="box"><h3>Onboarding</h3><p>CSV import and team training.</p><span class="am">From $99 once</span></div>
-          <div class="box"><h3>Priority support</h3><p>Faster answers and an SLA.</p><span class="am">$49 / month</span></div>
+          <div class="box reveal" style="--d:0.05s"><h3>Extra storage</h3><p>More room for captures and files.</p><span class="am">+$5 per 50 GB / month</span></div>
+          <div class="box reveal" style="--d:0.12s"><h3>Longer retention</h3><p>Keep captures beyond 31 days.</p><span class="am">+$1 per user</span></div>
+          <div class="box reveal" style="--d:0.19s"><h3>Custom domain &amp; white-label</h3><p>Your name, colour and sign-in address.</p><span class="am">$15 to $25 per company / month</span></div>
+          <div class="box reveal" style="--d:0.26s"><h3>Onboarding</h3><p>CSV import and team training.</p><span class="am">From $99 once</span></div>
+          <div class="box reveal" style="--d:0.33s"><h3>Priority support</h3><p>Faster answers and an SLA.</p><span class="am">$49 / month</span></div>
         </div>
-        <p class="note">Prices are in US dollars and exclude taxes. Yearly billing is 10 months for the price of 12.</p>
+        <p class="note reveal">Prices are in US dollars and exclude taxes. Yearly billing is 10 months for the price of 12.</p>
       </div>
     </section>
 
-    <section id="billing">
+    <!-- ===== Billing ===== -->
+    <section id="billing" class="section-alt">
       <div class="w">
-        <div class="head"><span class="tag">Billing</span><h2>How payment works</h2><p>Clear terms, no surprises.</p></div>
+        <div class="head reveal">
+          <span class="tag">Billing</span>
+          <h2>How payment works</h2>
+          <p>Clear terms, no surprises.</p>
+        </div>
         <div class="grid3">
-          <div class="box"><h3>Payment methods</h3><ul><li>Credit and debit cards</li><li>Bank transfer for yearly plans</li><li>Invoice billing for Enterprise &amp; Agency</li></ul></div>
-          <div class="box"><h3>Billing cycle</h3><ul><li>Monthly or yearly, your choice</li><li>Yearly is 10 months for the price of 12</li><li>Billed per active person</li></ul></div>
-          <div class="box"><h3>Trial and cancellation</h3><ul><li>14-day free trial on paid plans</li><li>Cancel any time from your account</li><li>Export your data when you leave</li></ul></div>
-          <div class="box"><h3>Changing plans</h3><ul><li>Upgrade or downgrade any time</li><li>Changes are prorated to the day</li><li>Add or remove people as you grow</li></ul></div>
-          <div class="box"><h3>Invoices and taxes</h3><ul><li>An invoice for every payment</li><li>VAT or GST added where required</li><li>Add your company name and tax number</li></ul></div>
-          <div class="box"><h3>Refunds</h3><ul><li>Refund on request in the first 30 days</li><li>Unused yearly time can be credited</li><li>We reply within one working day</li></ul></div>
+          <div class="box reveal" style="--d:0.05s"><h3>Payment methods</h3><ul><li>Credit and debit cards</li><li>Bank transfer for yearly plans</li><li>Invoice billing for Enterprise &amp; Agency</li></ul></div>
+          <div class="box reveal" style="--d:0.12s"><h3>Billing cycle</h3><ul><li>Monthly or yearly, your choice</li><li>Yearly is 10 months for the price of 12</li><li>Billed per active person</li></ul></div>
+          <div class="box reveal" style="--d:0.19s"><h3>Trial and cancellation</h3><ul><li>14-day free trial on paid plans</li><li>Cancel any time from your account</li><li>Export your data when you leave</li></ul></div>
+          <div class="box reveal" style="--d:0.05s"><h3>Changing plans</h3><ul><li>Upgrade or downgrade any time</li><li>Changes are prorated to the day</li><li>Add or remove people as you grow</li></ul></div>
+          <div class="box reveal" style="--d:0.12s"><h3>Invoices and taxes</h3><ul><li>An invoice for every payment</li><li>VAT or GST added where required</li><li>Add your company name and tax number</li></ul></div>
+          <div class="box reveal" style="--d:0.19s"><h3>Refunds</h3><ul><li>Refund on request in the first 30 days</li><li>Unused yearly time can be credited</li><li>We reply within one working day</li></ul></div>
         </div>
       </div>
     </section>
 
+    <!-- ===== FAQ ===== -->
     <section id="faq">
       <div class="w">
-        <div class="head"><span class="tag">Questions</span><h2>Package questions</h2></div>
-        <div class="faq">
-          <details open><summary>Do I need a card for the free trial?</summary><p>No. Start the 14-day trial with just your email. You add payment details only if you decide to keep a paid package.</p></details>
-          <details><summary>What counts as a person?</summary><p>Anyone with an active account who tracks time. Admins and HR who only manage the team are free on every plan.</p></details>
-          <details><summary>What if we go over our people limit?</summary><p>We let you know and help you move to the next package. Nobody is locked out in the middle of a working day.</p></details>
-          <details><summary>Can I switch between monthly and yearly?</summary><p>Yes. Switch at renewal and the yearly discount applies from the next billing period.</p></details>
-          <details><summary>Do you have discounts for non-profits or education?</summary><p>Yes, on request. Tell us about your organisation and we will find a fair price.</p></details>
-          <details><summary>How does agency pricing work?</summary><p>Agencies get a plan, trial and limits per client company, plus white-label options. Pricing depends on how many companies and people you manage, so please get in touch.</p></details>
+        <div class="head reveal">
+          <span class="tag">Questions</span>
+          <h2>Package questions</h2>
+        </div>
+        <div class="faq-wrap">
+          <details open class="reveal"><summary>Do I need a card for the free trial?</summary><p>No. Start the 14-day trial with just your email. You add payment details only if you decide to keep a paid package.</p></details>
+          <details class="reveal" style="--d:0.07s"><summary>What counts as a person?</summary><p>Anyone with an active account who tracks time. Admins and HR who only manage the team are free on every plan.</p></details>
+          <details class="reveal" style="--d:0.14s"><summary>What if we go over our people limit?</summary><p>We let you know and help you move to the next package. Nobody is locked out in the middle of a working day.</p></details>
+          <details class="reveal" style="--d:0.21s"><summary>Can I switch between monthly and yearly?</summary><p>Yes. Switch at renewal and the yearly discount applies from the next billing period.</p></details>
+          <details class="reveal" style="--d:0.28s"><summary>Do you have discounts for non-profits or education?</summary><p>Yes, on request. Tell us about your organisation and we will find a fair price.</p></details>
+          <details class="reveal" style="--d:0.35s"><summary>How does agency pricing work?</summary><p>Agencies get a plan, trial and limits per client company, plus white-label options. Pricing depends on how many companies and people you manage, so please get in touch.</p></details>
         </div>
       </div>
     </section>
 
+    <!-- ===== CTA ===== -->
     <section>
       <div class="w">
-        <div class="cta">
+        <div class="cta-wrap reveal">
           <h2>Not sure which package fits?</h2>
           <p>Tell us about your team and we will recommend one.</p>
-          <a class="btn" href="index.html#contact">Book a free demo</a>
+          <a class="btn pri" href="index.html#contact">Book a free demo</a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>
     <div class="w">
-      <span>© <span id="y"></span> WorkBuddy. All rights reserved.</span>
+      <span>&copy; <span id="y"></span> WorkBuddy. All rights reserved.</span>
       <a href="index.html">Back to home</a>
     </div>
   </footer>
 
   <script>
+    'use strict';
+
+    // ---- Year ----
     document.getElementById('y').textContent = new Date().getFullYear();
-    var btns = [].slice.call(document.querySelectorAll('[data-billing]'));
+
+    // ---- Nav scroll shadow ----
+    var nav = document.getElementById('top-nav');
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ---- Billing toggle ----
+    var btns = Array.from(document.querySelectorAll('[data-billing]'));
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var p = btn.dataset.billing;
-        btns.forEach(function (b) { var on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-        document.querySelectorAll('[data-month]').forEach(function (el) { el.textContent = el.dataset[p]; });
+        btns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        document.querySelectorAll('[data-month]').forEach(function (el) {
+          el.textContent = el.dataset[p];
+        });
       });
     });
+
+    // ---- Scroll reveal ----
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (reduce) el.classList.add('in');
+      else io.observe(el);
+    });
+
+    // ---- 3D tilt on plan cards and boxes ----
+    if (!reduce) {
+      function bindTilt(el, maxTilt, maxLift) {
+        var gloss = el.querySelector('.plan-gloss');
+        var raf = null, tx = 0, ty = 0, cx = 0, cy = 0, active = false;
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function step() {
+          raf = null;
+          cx = lerp(cx, tx, 0.13);
+          cy = lerp(cy, ty, 0.13);
+          var dist = Math.sqrt(cx * cx + cy * cy);
+          var liftZ = (dist / maxTilt) * maxLift;
+          el.style.transform = 'perspective(900px) rotateX(' + cy.toFixed(2) + 'deg) rotateY(' + cx.toFixed(2) + 'deg) translateZ(' + liftZ.toFixed(1) + 'px)';
+          el.style.boxShadow = dist > 0.4
+            ? '0 ' + (16 + liftZ * 0.6).toFixed(0) + 'px ' + (36 + liftZ * 1.2).toFixed(0) + 'px rgba(37,99,176,' + (0.1 + dist / maxTilt * 0.3).toFixed(3) + ')'
+            : '';
+          if (gloss) {
+            var gx = ((-tx / maxTilt) * 50 + 50).toFixed(1);
+            var gy = ((ty / maxTilt) * 50 + 50).toFixed(1);
+            gloss.style.backgroundPosition = gx + '% ' + gy + '%';
+            gloss.style.opacity = (dist / maxTilt * 0.85).toFixed(3);
+          }
+          if (active || Math.abs(cx - tx) > 0.03 || Math.abs(cy - ty) > 0.03) {
+            raf = requestAnimationFrame(step);
+          }
+        }
+
+        el.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') return;
+          active = true;
+          var r = el.getBoundingClientRect();
+          tx =  ((e.clientX - r.left) / r.width  - 0.5) * 2 * maxTilt;
+          ty = -((e.clientY - r.top)  / r.height - 0.5) * 2 * maxTilt;
+          if (!raf) raf = requestAnimationFrame(step);
+        });
+        el.addEventListener('pointerleave', function () {
+          active = false; tx = 0; ty = 0;
+          if (!raf) raf = requestAnimationFrame(step);
+        });
+      }
+
+      document.querySelectorAll('.plan').forEach(function (el) { bindTilt(el, 12, 28); });
+      document.querySelectorAll('.box').forEach(function (el) { bindTilt(el, 10, 16); });
+    }
   </script>
 </body>
 </html>

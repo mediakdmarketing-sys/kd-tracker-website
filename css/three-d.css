@@ -1,0 +1,328 @@
+/* ============================================================
+   three-d.css — 3D animated layer for the site
+   Adds: card tilt, hero depth perspective, floating 3D chips,
+   3D text layers on the hero headline, rotating product scene,
+   3D entrance animations, and depth parallax reinforcement.
+   Respects prefers-reduced-motion throughout.
+   ============================================================ */
+
+/* ---- Global 3D scene root ---- */
+.hero { perspective: 1200px; transform-style: preserve-3d; }
+
+/* ---- 3D tilt card base ---- */
+.tilt3d {
+  transform-style: preserve-3d;
+  transition: transform 0.08s linear, box-shadow 0.08s linear;
+  will-change: transform;
+}
+
+/* ---- Hero headline 3D depth shadow ---- */
+.hero h1 {
+  transform-style: preserve-3d;
+  position: relative;
+}
+.hero h1 .line {
+  transform-style: preserve-3d;
+  display: block;
+  position: relative;
+}
+/* Layered text shadow that simulates real 3D extrusion on the gold line */
+.hero h1 .gold {
+  text-shadow:
+    1px  1px 0 #3a8fd4,
+    2px  2px 0 #2f7dbf,
+    3px  3px 0 #256baa,
+    4px  4px 0 #1b5995,
+    5px  5px 0 #124780,
+    6px  6px 2px rgba(0,30,80,0.35),
+    0 20px 60px rgba(108, 180, 238, 0.5);
+  transition: text-shadow 0.4s ease;
+}
+.hero:hover h1 .gold {
+  text-shadow:
+    1px  1px 0 #3a8fd4,
+    2px  2px 0 #2f7dbf,
+    3px  3px 0 #256baa,
+    4px  4px 0 #1b5995,
+    5px  5px 0 #124780,
+    6px  6px 0 #09366b,
+    7px  7px 0 #022456,
+    8px  8px 2px rgba(0,30,80,0.42),
+    0 24px 70px rgba(108, 180, 238, 0.65);
+}
+
+/* ---- Floating chips: 3D perspective depth ---- */
+.chip {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s;
+}
+.chip:hover {
+  box-shadow: 0 20px 50px rgba(29, 27, 46, 0.22), 0 0 0 1px rgba(194, 156, 83, 0.4);
+}
+
+/* ---- Orbs: 3D inner highlight ---- */
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: 15% 15% 40% 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.75), transparent 60%);
+  pointer-events: none;
+}
+
+/* ---- Aurora blobs: subtle 3D scale drift ---- */
+.aurora {
+  transform-origin: center center;
+}
+.a1 { animation: drift 16s ease-in-out infinite alternate, aurora3d-1 20s ease-in-out infinite alternate; }
+.a2 { animation: drift 16s ease-in-out infinite alternate -6s, aurora3d-2 18s ease-in-out infinite alternate -3s; }
+.a3 { animation: drift 16s ease-in-out infinite alternate -11s, aurora3d-3 22s ease-in-out infinite alternate -7s; }
+@keyframes aurora3d-1 {
+  0%   { transform: rotateX(0deg) rotateY(0deg) scale(1); }
+  50%  { transform: rotateX(6deg) rotateY(-8deg) scale(1.08); }
+  100% { transform: rotateX(-4deg) rotateY(10deg) scale(0.96); }
+}
+@keyframes aurora3d-2 {
+  0%   { transform: rotateX(-5deg) rotateY(5deg) scale(1.05); }
+  50%  { transform: rotateX(8deg) rotateY(-6deg) scale(0.95); }
+  100% { transform: rotateX(2deg) rotateY(12deg) scale(1.12); }
+}
+@keyframes aurora3d-3 {
+  0%   { transform: rotateX(4deg) rotateY(-10deg) scale(0.98); }
+  50%  { transform: rotateX(-6deg) rotateY(6deg) scale(1.1); }
+  100% { transform: rotateX(2deg) rotateY(-4deg) scale(1); }
+}
+
+/* ---- Feature cards: 3D tilt effect (JS writes inline --rx/--ry) ---- */
+.card {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, box-shadow 0.12s linear, border-color 0.35s;
+}
+/* when no JS tilt is active, keep the existing hover lift */
+.card:not([data-tilting]):hover {
+  transform: translateY(-8px);
+}
+/* a gloss sheen that moves with the tilt */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.18) 0%,
+    rgba(255,255,255,0) 55%,
+    rgba(255,255,255,0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 10;
+  transform: translateZ(1px);
+}
+.card:hover::after { opacity: 1; }
+
+/* icon lifts toward viewer when card tilts */
+.card .ico {
+  transform: translateZ(28px);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover .ico {
+  transform: translateZ(42px) rotate(-8deg) scale(1.12);
+}
+
+/* card number pops toward viewer */
+.card .num {
+  transform: translateZ(14px);
+  transition: transform 0.4s;
+}
+.card:hover .num {
+  transform: translateZ(26px);
+}
+
+/* ---- Platform cards: 3D tilt ---- */
+.plat {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, box-shadow 0.12s linear, border-color 0.3s;
+}
+.plat svg {
+  transform: translateZ(18px);
+  transition: transform 0.3s;
+}
+.plat:hover svg {
+  transform: translateZ(32px);
+}
+
+/* ---- Pricing plan cards: 3D tilt ---- */
+.plan {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, box-shadow 0.12s linear;
+}
+.plan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.14) 0%,
+    rgba(255,255,255,0) 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  transform: translateZ(1px);
+}
+.plan:hover::after { opacity: 1; }
+
+/* ---- Trust cards (privacy section) ---- */
+.trust li {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, background 0.3s, border-color 0.3s;
+}
+
+/* ---- Brand cards (agencies section) ---- */
+.brandcard {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, box-shadow 0.12s linear;
+}
+
+/* ---- The sticky product mock: continuous subtle 3D breathe ---- */
+#stage-mock {
+  transform-style: preserve-3d;
+  animation: mock-breathe 8s ease-in-out infinite;
+}
+@keyframes mock-breathe {
+  0%   { transform: rotateX(calc((1 - var(--e,1)) * 36deg)) scale(calc(0.78 + 0.22 * var(--e,1))) translateY(calc((1 - var(--e,1)) * 60px)) rotateY(-1.5deg); }
+  50%  { transform: rotateX(calc((1 - var(--e,1)) * 36deg)) scale(calc(0.78 + 0.22 * var(--e,1))) translateY(calc((1 - var(--e,1)) * 60px)) rotateY(1.5deg); }
+  100% { transform: rotateX(calc((1 - var(--e,1)) * 36deg)) scale(calc(0.78 + 0.22 * var(--e,1))) translateY(calc((1 - var(--e,1)) * 60px)) rotateY(-1.5deg); }
+}
+
+/* ---- Floating fly-out cards: 3D entrance ---- */
+.fly {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* ---- Section ghost words: 3D depth shimmer ---- */
+.ghost {
+  transform-style: preserve-3d;
+  filter: blur(0.5px);
+  transition: filter 0.4s;
+}
+
+/* ---- Scroll-reveal: add 3D perspective to tilt-in items ---- */
+.js .reveal.tilt-in {
+  transform: perspective(900px) translateY(34px) rotateX(9deg) rotateZ(-0.5deg);
+  transform-origin: 50% 100%;
+}
+.js .reveal.tilt-in.in {
+  transform: none;
+}
+
+/* ---- Step numbers: 3D spin on enter ---- */
+.steps li .n {
+  transition: background 0.4s, color 0.4s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.steps li.in .n {
+  transform: rotateY(360deg);
+}
+
+/* ---- Clock hands: preserve-3d for depth ---- */
+#clock svg { transform-style: preserve-3d; }
+
+/* ---- Nav pill: subtle 3D when scrolled ---- */
+.nav.scrolled .nav-pill {
+  transform: perspective(800px) rotateX(0.4deg);
+}
+
+/* ---- Hero CTA buttons: 3D depth press ---- */
+.btn-primary {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) translateZ(0) scale(1.03);
+}
+.btn-primary:active {
+  transform: translateY(1px) translateZ(0) scale(0.98);
+  box-shadow: 0 4px 12px rgba(109, 94, 240, 0.28) !important;
+}
+
+/* ---- Marquee: subtle 3D depth perspective ---- */
+.marquee-track {
+  perspective: 1000px;
+}
+
+/* ---- The process timeline numbers: glow on active ---- */
+.steps li.in .n {
+  box-shadow: 0 0 0 6px rgba(108, 180, 238, 0.25), 0 10px 24px rgba(108, 180, 238, 0.35);
+}
+
+/* ---- 3D perspective grid for the features section ---- */
+#features .cards {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+/* ---- Footer logo: 3D pop ---- */
+.footer .logo:hover {
+  filter: drop-shadow(0 4px 12px rgba(194,156,83,0.5));
+}
+
+/* ---- Addons: 3D tilt on hover ---- */
+.addons li {
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear, border-color 0.25s;
+}
+
+/* ===========================================================
+   Keyframe: 3D entrance for sections
+   =========================================================== */
+@keyframes enter3d {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(40px) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+}
+
+/* ---- Section eyebrow pills: 3D pop-in ---- */
+.section-head .eyebrow.in,
+.eyebrow.reveal.in {
+  animation: enter3d 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---- Comparison table: subtle 3D row hover ---- */
+.compare tr:not(:first-child):hover td {
+  background: rgba(194, 156, 83, 0.06);
+  transform: translateX(2px);
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* ===========================================================
+   Reduced-motion: strip all 3D transforms
+   =========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .plat,
+  .plan,
+  .trust li,
+  .brandcard,
+  .addons li,
+  .btn-primary,
+  .hero h1,
+  #stage-mock {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero h1 .gold {
+    text-shadow: 0 2px 30px rgba(194, 156, 83, 0.35) !important;
+  }
+  .aurora { animation: drift 16s ease-in-out infinite alternate !important; }
+  .steps li.in .n { transform: none !important; }
+}
