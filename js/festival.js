@@ -25,8 +25,9 @@
 
   document.documentElement.classList.add('festival', `festival-${fest.id}`);
 
-  const hero = document.querySelector('.hero');
-  const actions = hero && hero.querySelector('.hero-inner');
+  // Snow and the greeting belong to the home page hero only; the cap on the logo shows on every page.
+  const actions = document.querySelector('.hero-inner');
+  const hero = actions && actions.closest('.hero');
   if (actions && fest.greeting) {
     const p = document.createElement('p');
     p.className = 'fest-greeting';
