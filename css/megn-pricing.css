@@ -32,6 +32,11 @@ h1, h2, h3, .brand, .plan .pr b { font-family: 'Sora', system-ui, sans-serif; fo
 .plan .pr b { color: transparent; }
 h1 em { color: transparent; }
 
+/* calm motion: no glow pulsing, no 3D entrance or lift on the cards */
+.hero::before, .hero::after { animation: none !important; }
+.plans .plan { animation: none !important; }
+.btn:hover, .btn.pri:hover { transform: none; }
+
 /* nav */
 .top { background: rgba(255, 255, 255, 0.85); }
 .top.scrolled { box-shadow: 0 8px 30px rgba(24, 24, 27, 0.08); }

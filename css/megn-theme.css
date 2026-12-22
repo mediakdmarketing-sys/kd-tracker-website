@@ -80,8 +80,78 @@ code { background: rgba(3, 122, 255, 0.1); color: var(--m-blue-d); }
 .eyebrow-pill { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); color: #fff; backdrop-filter: blur(8px); }
 .hero .btn-primary { background: #fff; color: var(--m-blue); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
 .hero .btn-primary:hover { background: #f4f9ff; }
-.hero .btn-paper, .hero .btn-outline { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px); }
+/* "Book a demo" in the hero = same solid blue pill as the Book a demo button on the pricing page */
+.hero .btn-paper, .hero .btn-outline { background: var(--m-grad); color: #fff; border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 10px 26px rgba(106, 92, 255, 0.5); }
+.hero .btn-paper:hover, .hero .btn-outline:hover { background: var(--m-grad); filter: brightness(1.08); color: #fff; border-color: #fff; box-shadow: 0 14px 40px rgba(106, 92, 255, 0.65); }
 .chip { background: rgba(255, 255, 255, 0.92); color: var(--m-ink); border: 0; }
+
+/* ============================================================
+   Pricing-page color coding, applied across the home page:
+   white base + soft blue/pink glow, blue→violet→pink gradient accents,
+   light-blue highlight card, zinc greys.
+   ============================================================ */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(3, 122, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 800px 600px at 90% 0%, rgba(247, 92, 203, 0.1) 0%, transparent 65%);
+}
+
+/* stat numbers + prices use the gradient like the pricing page */
+.strip b, .price b {
+  background: var(--m-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* feature cards: blue / pink pastel tops instead of the old rainbow */
+.card-top { --h: 215 !important; }
+.card:nth-child(even) .card-top { --h: 318 !important; }
+.num { color: var(--m-blue-d); }
+.card:nth-child(even) .num { color: #b3318f; }
+.ico { background: var(--m-grad); }
+.card:hover { border-color: rgba(3, 122, 255, 0.4); }
+
+/* billing toggle + "save" tag */
+.billing { background: #f4f4f5; }
+.billing button.on { background: var(--m-grad); color: #fff; box-shadow: 0 4px 18px rgba(3, 122, 255, 0.35); }
+.billing .save { background: var(--m-orange); color: #fff; }
+
+/* highlighted plan: light blue card, gradient badge */
+.plan.pop { border: 2px solid rgba(3, 122, 255, 0.55); background: linear-gradient(170deg, #f1f7ff, #ffffff); box-shadow: 0 0 0 1px rgba(3, 122, 255, 0.12), 0 30px 70px rgba(3, 122, 255, 0.2); }
+.badge { background: var(--m-grad); color: #fff; box-shadow: 0 6px 20px rgba(3, 122, 255, 0.35); }
+
+/* privacy band: brand gradient instead of dark navy */
+.privacy { background: linear-gradient(135deg, #1f3bff 0%, #037aff 38%, #6a5cff 72%, #f75ccb 120%); }
+.privacy .glow { background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 70%); }
+.privacy-lead, .trust span { color: rgba(255, 255, 255, 0.88); }
+.trust li { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+.trust li:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.7); }
+.eyebrow.light { color: rgba(255, 255, 255, 0.9); }
+.privacy .btn-gold { background: #fff; color: var(--m-blue); }
+
+/* ---------- Calm motion: no drifting / bobbing / parallax layers ---------- */
+.aurora, .chip, .orb { animation: none !important; }
+[data-speed], [data-depth], [data-dx] { translate: none !important; }
+.ghost { transform: none !important; }
+.card:hover, .plan:hover { transform: none; }
+.btn:hover { transform: none; }
+.hero h1 .gold { text-shadow: none; }
+
+/* ---------- Live-board preview ---------- */
+/* Bars grow from 0 as you scroll the board into view (--e runs 0 to 1 with the scroll), one after another. */
+.mock-chart span { height: calc(var(--v) * clamp(0, (var(--e, 1) * 1.6 - var(--i, 0) * 0.1), 1)); background: var(--m-grad); min-height: 0; }
+.mock-chart span:nth-child(1) { --i: 0; } .mock-chart span:nth-child(2) { --i: 1; } .mock-chart span:nth-child(3) { --i: 2; }
+.mock-chart span:nth-child(4) { --i: 3; } .mock-chart span:nth-child(5) { --i: 4; } .mock-chart span:nth-child(6) { --i: 5; } .mock-chart span:nth-child(7) { --i: 6; }
+
+/* On narrower screens the floating badges used to sit on top of the board and hide names and stats.
+   Below 1100px they become small pills in a row under the board instead. */
+@media (max-width: 1100px) {
+  .stage-scene { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; }
+  .stage-scene .mock { flex: 0 0 100%; }
+  .fly, .fl-l, .fl-r, .fl-b { position: relative; left: auto; right: auto; top: auto; bottom: auto; padding: 7px 14px; border-radius: 999px; display: inline-flex; align-items: center; }
+  .fly small { display: none; }
+  .fly b { font-size: 13px; }
+  .fl-b { display: none; }
+}
 
 /* ---------- Hero trust line + seasonal promo ---------- */
 .hero-trust { margin-top: 22px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.92); letter-spacing: 0.01em; }

@@ -304,51 +304,6 @@
       else io.observe(el);
     });
 
-    // ---- 3D tilt on plan cards and boxes ----
-    if (!reduce) {
-      function bindTilt(el, maxTilt, maxLift) {
-        var gloss = el.querySelector('.plan-gloss');
-        var raf = null, tx = 0, ty = 0, cx = 0, cy = 0, active = false;
-
-        function lerp(a, b, t) { return a + (b - a) * t; }
-        function step() {
-          raf = null;
-          cx = lerp(cx, tx, 0.13);
-          cy = lerp(cy, ty, 0.13);
-          var dist = Math.sqrt(cx * cx + cy * cy);
-          var liftZ = (dist / maxTilt) * maxLift;
-          el.style.transform = 'perspective(900px) rotateX(' + cy.toFixed(2) + 'deg) rotateY(' + cx.toFixed(2) + 'deg) translateZ(' + liftZ.toFixed(1) + 'px)';
-          el.style.boxShadow = dist > 0.4
-            ? '0 ' + (16 + liftZ * 0.6).toFixed(0) + 'px ' + (36 + liftZ * 1.2).toFixed(0) + 'px rgba(37,99,176,' + (0.1 + dist / maxTilt * 0.3).toFixed(3) + ')'
-            : '';
-          if (gloss) {
-            var gx = ((-tx / maxTilt) * 50 + 50).toFixed(1);
-            var gy = ((ty / maxTilt) * 50 + 50).toFixed(1);
-            gloss.style.backgroundPosition = gx + '% ' + gy + '%';
-            gloss.style.opacity = (dist / maxTilt * 0.85).toFixed(3);
-          }
-          if (active || Math.abs(cx - tx) > 0.03 || Math.abs(cy - ty) > 0.03) {
-            raf = requestAnimationFrame(step);
-          }
-        }
-
-        el.addEventListener('pointermove', function (e) {
-          if (e.pointerType === 'touch') return;
-          active = true;
-          var r = el.getBoundingClientRect();
-          tx =  ((e.clientX - r.left) / r.width  - 0.5) * 2 * maxTilt;
-          ty = -((e.clientY - r.top)  / r.height - 0.5) * 2 * maxTilt;
-          if (!raf) raf = requestAnimationFrame(step);
-        });
-        el.addEventListener('pointerleave', function () {
-          active = false; tx = 0; ty = 0;
-          if (!raf) raf = requestAnimationFrame(step);
-        });
-      }
-
-      document.querySelectorAll('.plan').forEach(function (el) { bindTilt(el, 12, 28); });
-      document.querySelectorAll('.box').forEach(function (el) { bindTilt(el, 10, 16); });
-    }
   </script>
   <script src="js/festival.js"></script>
 </body>
