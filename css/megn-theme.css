@@ -1,0 +1,103 @@
+/* ============================================================
+   Megn-style theme layer (loaded after styles.css / pricing.css)
+   Sora 800 headings + Inter Tight body, primary #037aff,
+   pink #f75ccb / orange #ff7040 accents, blue→pink gradient hero,
+   pill nav + pill buttons, big rounded cards.
+   ============================================================ */
+
+:root {
+  --m-blue: #037aff;
+  --m-blue-d: #0262d1;
+  --m-pink: #f75ccb;
+  --m-orange: #ff7040;
+  --m-green: #00aa55;
+  --m-ink: #18181b;      /* zinc-900 */
+  --m-body: #52525b;     /* zinc-600 */
+  --m-line: #e4e4e7;     /* zinc-200 */
+  --m-soft: #f4f4f5;     /* zinc-100 */
+  --m-grad: linear-gradient(120deg, #037aff 0%, #6a5cff 55%, #f75ccb 100%);
+  --m-hero: linear-gradient(160deg, #2b3cff 0%, #037aff 30%, #5db8ff 58%, #c77dff 82%, #f75ccb 100%);
+
+  /* remap the old palette onto the new one */
+  --paper: #ffffff;
+  --cream: var(--m-soft);
+  --ink: var(--m-ink);
+  --ink-2: var(--m-body);
+  --muted: #71717a;
+  --line: var(--m-line);
+  --gold: var(--m-blue);
+  --gold-d: var(--m-blue-d);
+  --violet: var(--m-blue);
+  --violet-2: var(--m-pink);
+  --ok: var(--m-green);
+  --warn: var(--m-orange);
+  --grad: var(--m-grad);
+  --shadow-s: 0 1px 2px rgba(24, 24, 27, 0.05), 0 6px 18px rgba(24, 24, 27, 0.06);
+  --shadow-m: 0 14px 38px rgba(3, 122, 255, 0.12);
+  --shadow-l: 0 40px 90px rgba(3, 122, 255, 0.22);
+  --serif: 'Sora', system-ui, sans-serif;
+  --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--sans);
+}
+
+body { font-weight: 500; background: #fff; color: var(--m-body); }
+h1, h2, h3 { font-family: 'Sora', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--m-ink); }
+.logo { font-family: 'Sora', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+.progress { background: var(--m-grad); }
+
+/* ---------- Buttons: solid blue pills ---------- */
+.btn { border-radius: 999px; font-weight: 600; }
+.btn-primary { background: var(--m-blue); color: #fff; box-shadow: 0 10px 26px rgba(3, 122, 255, 0.35); }
+.btn-primary:hover { background: var(--m-blue-d); box-shadow: 0 14px 34px rgba(3, 122, 255, 0.5); }
+.btn-gold { background: var(--m-ink); color: #fff; box-shadow: none; }
+.btn-gold:hover { background: #000; }
+.btn-paper { background: #fff; color: var(--m-ink); border-color: transparent; }
+.btn-outline:hover { border-color: var(--m-blue); color: var(--m-blue); }
+code { background: rgba(3, 122, 255, 0.1); color: var(--m-blue-d); }
+
+/* ---------- Floating white pill nav ---------- */
+.nav-pill { background: rgba(255, 255, 255, 0.95); border: 0; box-shadow: 0 14px 40px rgba(24, 24, 27, 0.14); }
+.nav.scrolled .nav-pill { background: #fff; }
+.nav-links a { color: var(--m-body); font-weight: 600; }
+.nav-links a:hover { background: var(--m-soft); color: var(--m-ink); }
+.nav-links a.active { background: rgba(3, 122, 255, 0.1); color: var(--m-blue); }
+
+/* ---------- Hero: vivid blue→pink gradient, huge white title ---------- */
+.hero { background: var(--m-hero); color: #fff; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 40%; z-index: -1;
+  background: radial-gradient(120% 90% at 70% 100%, rgba(247, 92, 203, 0.55), transparent 70%); }
+.hex-hero { opacity: 0.35; filter: invert(1); }
+.aurora { opacity: 0.35; }
+.a1 { background: #8ad0ff; } .a2 { background: #f75ccb; opacity: 0.4; } .a3 { background: #ff7040; opacity: 0.25; }
+.o1 { background: radial-gradient(circle at 30% 28%, #fff, #ffd1f1 45%, var(--m-pink)); box-shadow: 0 24px 46px rgba(247, 92, 203, 0.45); }
+.o2 { background: radial-gradient(circle at 30% 28%, #fff, #ffd9c9 45%, var(--m-orange)); box-shadow: 0 18px 34px rgba(255, 112, 64, 0.45); }
+.o3 { background: radial-gradient(circle at 30% 28%, #fff, #c9e3ff 50%, var(--m-blue)); box-shadow: 0 12px 24px rgba(3, 122, 255, 0.45); }
+.hero h1 { color: #fff; text-transform: none; font-size: clamp(40px, 7.6vw, 108px); line-height: 1; letter-spacing: -0.04em; }
+.hero h1 .gold { color: #fff; text-shadow: none; background: none; }
+.hero h1 .gold { position: relative; }
+.hero .kicker { color: rgba(255, 255, 255, 0.9); }
+.hero .hero-lead { color: rgba(255, 255, 255, 0.92); }
+.eyebrow-pill { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); color: #fff; backdrop-filter: blur(8px); }
+.hero .btn-primary { background: #fff; color: var(--m-blue); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
+.hero .btn-primary:hover { background: #f4f9ff; }
+.hero .btn-paper, .hero .btn-outline { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px); }
+.chip { background: rgba(255, 255, 255, 0.92); color: var(--m-ink); border: 0; }
+
+/* ---------- Marquee / sections / cards ---------- */
+.marquee { background: var(--m-ink); border-color: var(--m-ink); }
+.marquee li::after { color: var(--m-pink); }
+.section-head h2, .two h2, .privacy h2 { font-size: clamp(34px, 5vw, 64px); }
+.ghost { color: rgba(3, 122, 255, 0.06); font-family: 'Sora', sans-serif; }
+.card, .plan { border-radius: 28px; border: 1px solid var(--m-line); box-shadow: none; }
+.card:hover, .plan:hover { box-shadow: var(--shadow-m); }
+.price b, .plan .price b { font-family: 'Sora', sans-serif; font-weight: 800; }
+.faq details { border-radius: 20px; }
+.faq details[open] { border-color: var(--m-blue); }
+.faq summary::after { color: var(--m-blue); font-family: 'Sora', sans-serif; }
+
+/* ---------- Closing CTA + footer ---------- */
+.cta { background: var(--m-grad); }
+.cta p { color: rgba(255, 255, 255, 0.88); }
+.cta .btn-primary, .cta .btn-gold { background: #fff; color: var(--m-blue); }
+.footer { background: var(--m-ink); color: #a1a1aa; }
+

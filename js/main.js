@@ -3,8 +3,11 @@
 // ============================================================
 const SITE = {
   brand: 'WorkBuddy',                       // product name shown everywhere (elements with data-brand)
-  appUrl: 'https://app.example.com/login',  // where "Sign in" goes: your deployed web app
-  contactEmail: 'hello@example.com',        // where the demo form sends mail (opens the visitor's email app)
+  appUrl: '#contact',                       // where "Sign in" goes: put your deployed web app URL here when it is live
+  contactEmail: 'info@workedbudy.com',      // shown on the page; also the fallback if the form service is not set up
+  // Free key from https://web3forms.com (enter the inbox that should receive demo requests).
+  // The key is public by design. While it is empty the form falls back to opening the visitor's email app.
+  web3formsKey: 'f6171c1d-0efb-43c6-9b38-e4c693e97e57',
 };
 
 document.documentElement.classList.add('js');
@@ -17,6 +20,7 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 // Brand name + app links
 $$('[data-brand]').forEach((el) => (el.textContent = SITE.brand));
 $$('[data-app-link]').forEach((a) => (a.href = SITE.appUrl));
+$$('[data-email]').forEach((a) => { a.href = `mailto:${SITE.contactEmail}`; a.textContent = SITE.contactEmail; });
 document.title = document.title.replace('WorkBuddy', SITE.brand);
 $('#year').textContent = new Date().getFullYear();
 
@@ -198,9 +202,43 @@ form.addEventListener('submit', (e) => {
     return;
   }
   const body = [`Name: ${data.name}`, `Email: ${data.email}`, `Team size: ${data.size}`, '', data.message || ''].join('\n');
-  window.location.href = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`${SITE.brand} demo request`)}&body=${encodeURIComponent(body)}`;
+  const mailtoFallback = () => {
+    window.location.href = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`${SITE.brand} demo request`)}&body=${encodeURIComponent(body)}`;
+    note.className = 'form-note';
+    note.textContent = `Your email app should open with the request ready to send. If nothing opens, write to ${SITE.contactEmail}.`;
+  };
+  if (!SITE.web3formsKey) { mailtoFallback(); return; }
+
+  const btn = $('button[type="submit"]', form);
+  btn.disabled = true;
   note.className = 'form-note';
-  note.textContent = 'Thanks! Your email app should open with the request ready to send.';
+  note.textContent = 'Sending your request…';
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: SITE.web3formsKey,
+      subject: `${SITE.brand} demo request from ${data.name}`,
+      from_name: SITE.brand,
+      name: data.name,
+      email: data.email,
+      team_size: data.size,
+      message: data.message || '(no message)',
+      botcheck: data.botcheck || '',
+    }),
+  })
+    .then((r) => r.json())
+    .then((res) => {
+      if (!res.success) throw new Error(res.message || 'failed');
+      form.reset();
+      note.className = 'form-note ok';
+      note.textContent = 'Thank you! Your request is in. We will reply within one working day.';
+    })
+    .catch(() => {
+      note.className = 'form-note err';
+      note.textContent = `Sorry, that did not send. Please email us at ${SITE.contactEmail}.`;
+    })
+    .finally(() => { btn.disabled = false; });
 });
 
 // ============================================================

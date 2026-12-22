@@ -1,0 +1,87 @@
+/* Megn light theme for pricing / privacy / terms (loaded after pricing.css) */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f4f5;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --line: #e4e4e7;
+  --line-h: rgba(3, 122, 255, 0.45);
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --muted: #71717a;
+  --blue: #037aff;
+  --blue-d: #0262d1;
+  --blue-dd: #0a3fa0;
+  --mint: #00aa55;
+  --amber: #ff7040;
+  --grad: linear-gradient(120deg, #037aff 0%, #6a5cff 55%, #f75ccb 100%);
+  --grad-v: linear-gradient(180deg, #037aff 0%, #f75ccb 100%);
+  --glow: 0 14px 40px rgba(3, 122, 255, 0.18);
+  --glow-s: 0 10px 26px rgba(3, 122, 255, 0.25);
+  --shadow: 0 20px 60px rgba(24, 24, 27, 0.1);
+  --r: 28px;
+  color-scheme: light;
+}
+body { font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 500; background: #fff; color: var(--ink-2); }
+body::before {
+  background:
+    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(3, 122, 255, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 800px 600px at 90% 0%, rgba(247, 92, 203, 0.12) 0%, transparent 65%);
+}
+h1, h2, h3, .brand, .plan .pr b { font-family: 'Sora', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.plan .pr b { color: transparent; }
+h1 em { color: transparent; }
+
+/* nav */
+.top { background: rgba(255, 255, 255, 0.85); }
+.top.scrolled { box-shadow: 0 8px 30px rgba(24, 24, 27, 0.08); }
+.top nav a { font-weight: 600; }
+.top nav a:hover { background: #f4f4f5; }
+.top nav a.on { background: rgba(3, 122, 255, 0.1); color: var(--blue); }
+
+/* buttons */
+.btn { border-radius: 999px; background: #fff; color: var(--ink); }
+.btn.pri { background: #037aff; color: #fff; box-shadow: 0 10px 26px rgba(3, 122, 255, 0.35); }
+.btn.pri:hover { background: #0262d1; box-shadow: 0 14px 40px rgba(3, 122, 255, 0.5); }
+
+/* hero */
+.hero::before { background: radial-gradient(circle, rgba(3, 122, 255, 0.22), transparent 65%); }
+.hero::after { background: rgba(247, 92, 203, 0.18); }
+.tag { background: rgba(3, 122, 255, 0.08); }
+
+/* billing toggle */
+.toggle { background: #f4f4f5; }
+.toggle button.on { box-shadow: 0 4px 18px rgba(3, 122, 255, 0.35); }
+.toggle .save { color: #fff; }
+
+/* plan cards */
+.plan { border-radius: 28px; box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04); }
+.plan::before { background: radial-gradient(circle at 50% -20%, rgba(3, 122, 255, 0.06), transparent 65%); }
+.plan-gloss { background: radial-gradient(circle at 50% 50%, rgba(3, 122, 255, 0.08) 0%, rgba(3, 122, 255, 0) 65%); }
+.plan.pop {
+  background: linear-gradient(170deg, #f1f7ff, #ffffff);
+  border-color: rgba(3, 122, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(3, 122, 255, 0.15), 0 30px 70px rgba(3, 122, 255, 0.2);
+}
+.plan.pop li { color: var(--ink-2); }
+.flag { box-shadow: 0 6px 20px rgba(3, 122, 255, 0.35); }
+
+/* sections / table / boxes / faq */
+.section-alt { background: #f4f4f5; }
+.table-box { box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04); }
+thead th { background: #f4f4f5; }
+tr.grp th { background: #fafafa; }
+tr:hover td { background: rgba(3, 122, 255, 0.04); }
+.box { box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04); }
+.box::before { background: radial-gradient(circle at 50% 0%, rgba(3, 122, 255, 0.05), transparent 60%); }
+.box:hover { border-color: rgba(3, 122, 255, 0.4); box-shadow: 0 12px 36px rgba(3, 122, 255, 0.14); }
+.faq-wrap details { border-radius: 20px; }
+.faq-wrap details[open] { border-color: rgba(3, 122, 255, 0.45); box-shadow: 0 8px 30px rgba(3, 122, 255, 0.1); }
+
+/* bottom CTA stays a bold gradient card */
+.cta-wrap { background: var(--grad); border: 0; }
+.cta-wrap::before { background: radial-gradient(ellipse 600px 400px at 50% -40%, rgba(255, 255, 255, 0.25), transparent 65%); }
+.cta-wrap::after { background: rgba(255, 255, 255, 0.18); }
+.cta-wrap h2 { color: #fff; }
+.cta-wrap p { color: rgba(255, 255, 255, 0.9); }
+.cta-wrap .btn.pri { background: #fff; color: #037aff; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
