@@ -3,7 +3,7 @@
 // ============================================================
 const SITE = {
   brand: 'WorkBuddy',                       // product name shown everywhere (elements with data-brand)
-  appUrl: '#contact',                       // where "Sign in" goes: put your deployed web app URL here when it is live
+  appUrl: 'https://kd-tracker-three.vercel.app/', // where "Sign in" goes (the deployed web app)
   contactEmail: 'info@workedbudy.com',      // shown on the page; also the fallback if the form service is not set up
   // Free key from https://web3forms.com (enter the inbox that should receive demo requests).
   // The key is public by design. While it is empty the form falls back to opening the visitor's email app.
