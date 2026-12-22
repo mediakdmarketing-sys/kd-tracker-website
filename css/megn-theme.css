@@ -83,6 +83,17 @@ code { background: rgba(3, 122, 255, 0.1); color: var(--m-blue-d); }
 .hero .btn-paper, .hero .btn-outline { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px); }
 .chip { background: rgba(255, 255, 255, 0.92); color: var(--m-ink); border: 0; }
 
+/* ---------- Hero trust line + seasonal promo ---------- */
+.hero-trust { margin-top: 22px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.92); letter-spacing: 0.01em; }
+.hero-trust i { font-style: normal; opacity: 0.6; margin: 0 6px; }
+.hero-promo { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #fff; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); transition: background 0.2s; }
+.hero-promo:hover { background: rgba(255, 255, 255, 0.28); }
+
+/* ---------- Festival mode (js/festival.js) ---------- */
+.fest-snow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.fest-greeting { margin-top: 18px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
+.fest-greeting::before { content: '❄'; margin-right: 8px; opacity: 0.85; }
+
 /* ---------- Marquee / sections / cards ---------- */
 .marquee { background: var(--m-ink); border-color: var(--m-ink); }
 .marquee li::after { color: var(--m-pink); }
